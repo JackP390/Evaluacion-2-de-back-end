@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{figura.nombreProducto}}</title>
+    <link rel="stylesheet" href="{% static 'css/detail_figure.css' %}">
+    {% with ruta_css='css/armaduras/'|add:figura.calidadArmadura|lower|add:'.css' %}
+        <link rel="stylesheet" href="{% static ruta_css %}">
+    {% endwith %}
+
+</head>
+<body>
+    <div class="producto_detalle">
+        <img class="imagen_figura" src="{{figura.imagen}}" alt="{{figura.nombreProducto}}">
+        <div class="info_figura">
+            <h1>{{figura.nombreProducto}}</h1>
+            <h2>Precio: {{figura.precio}}</h2>
+            <h3>Stock: {{figura.stock}}</h3>
+            <h3>Calidad de la Armadura: {{figura.calidadArmadura}}</h3>
+            <p>{{figura.descripcion}}</p>
+        </div>
+    </div>
+    <footer>
+        © 2025 Saint Figure - Brave Shop.
+    </footer>
+</body>
+</html>

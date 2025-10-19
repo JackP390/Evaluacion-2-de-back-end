@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint Figure: Brave Shop</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<header>
+    <a href="{% url 'main' %}">
+        <img src="{% static 'images/logo.png' %}" alt="Saint Figure Logo" class="logo">
+    </a>
+</header>
+
+<div class="search-bar">
+    <form method="get" action="">
+        <input type="text" name="q" placeholder="Buscar figura o caballero...">
+        <button type="submit">🔍</button>
+    </form>
+</div>
+
+<section class="categorias">
+    <a href="{% url 'armaduras' 'Bronce' %}">Bronce</a>
+    <a href="{% url 'armaduras' 'Plata' %}">Plata</a>
+    <a href="{% url 'armaduras' 'Acero' %}">Acero</a>
+    <a href="{% url 'armaduras' 'Oro' %}">Oro</a>
+    <a href="{% url 'armaduras' 'Escama' %}">Escama</a>
+    <a href="{% url 'armaduras' 'Sapuris' %}">Sapuris</a>
+    <a href="{% url 'armaduras' 'Divina' %}">Divina</a>
+</section>
+
+<div class="container-figuras">
+    {% for figura in figuras %}
+    <div class="card">
+        <img src="{{ figura.imagen }}" alt="{{ figura.nombreProducto }}">
+        <p>{{ figura.nombreProducto }}</p>
+        <p><strong>${{ figura.precio }}</strong></p>
+        <p>Stock: {{ figura.stock }}</p>
+        <a href="{% url 'detail' figura.id %}"><button>Detalle</button></a>
+    </div>
+    {% endfor %}
+</div>
+
+<footer>
+    © 2025 Saint Figure - Brave Shop. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>

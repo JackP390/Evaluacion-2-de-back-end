@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armaduras de {{ armadura }}</title>
+    <link rel="stylesheet" href="{% static 'css/armaduras/' %}{{ armadura|lower }}.css">
+</head>
+<body>
+
+<header>
+    <a href="{% url 'main' %}">
+        <img src="{% static 'images/logo.png' %}" alt="Saint Figure Logo" class="logo">
+    </a>
+    <h1>Armaduras de {{ armadura }}</h1>
+</header>
+
+<div class="container-figuras">
+    {% for figura in figuras %}
+    <div class="card">
+        <img src="{{ figura.imagen }}" alt="{{ figura.nombreProducto }}" class="imagen-armadura">
+        <p>{{ figura.nombreProducto }}</p>
+        <p><strong>${{ figura.precio }}</strong></p>
+        <p>Stock: {{ figura.stock }}</p>
+        <a href="{% url 'detail' figura.id %}"><button>Detalle</button></a>
+    </div>
+    {% endfor %}
+</div>
+
+<footer>
+    © 2025 Saint Figure - Brave Shop.
+</footer>
+
+</body>
+</html>
+
+
